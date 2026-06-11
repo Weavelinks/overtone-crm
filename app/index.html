@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Overtone · Community CRM</title>
+<style>
+  :root{--bg:#0c0b0e;--panel:#141318;--panel2:#1a1920;--line:#26242c;--line2:#1d1c22;--txt:#efece9;--dim:#9b9690;--dim2:#6c6862;--gold:#d9b673;--gold2:#caa15a;--blush:#e8a6a0;--blue:#7aa2f7;--green:#7ec699;--red:#e07a6f}
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+  a{color:inherit}
+  .top{display:flex;align-items:center;gap:16px;padding:16px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,11,14,.85);backdrop-filter:blur(8px);z-index:20}
+  .logo{font-family:Georgia,serif;font-size:22px;letter-spacing:.5px} .logo b{color:var(--gold);font-weight:600}
+  .tag{color:var(--dim2);font-size:12px;border-left:1px solid var(--line);padding-left:16px}
+  .tabs{display:flex;gap:6px} .tabs a{color:var(--dim);padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer} .tabs a.active{color:var(--txt);background:var(--panel2)}
+  .sp{margin-left:auto} .who{color:var(--dim2);font-size:12px}
+  .btn{background:var(--gold);color:#1a140a;border:none;border-radius:9px;padding:9px 15px;font-weight:600;font-size:13px;cursor:pointer} .btn:hover{background:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--dim);border:1px solid var(--line)} .btn.ghost:hover{color:var(--txt);border-color:var(--dim2)}
+  .wrap{max-width:1280px;margin:0 auto;padding:26px}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}
+  .stat{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:14px 16px} .stat .n{font-size:24px;font-weight:700} .stat .l{color:var(--dim2);font-size:11px;letter-spacing:.5px;text-transform:uppercase;margin-top:3px} .stat .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .filters{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  input,select,textarea{background:#0f0e12;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit} input:focus,select:focus,textarea:focus{border-color:var(--gold2)}
+  .search{width:280px} select{color:var(--dim);cursor:pointer} .count{margin-left:auto;color:var(--dim2);font-size:12px}
+  table{width:100%;border-collapse:collapse} thead th{text-align:left;color:var(--dim2);font-size:11px;letter-spacing:.7px;font-weight:600;padding:10px;border-bottom:1px solid var(--line)} tbody td{padding:12px 10px;border-bottom:1px solid var(--line2);vertical-align:middle} tbody tr:hover{background:#121116}
+  .person{display:flex;align-items:center;gap:12px} .av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#1a140a;background:linear-gradient(135deg,var(--gold),var(--blush));flex:0 0 auto}
+  .pname{font-weight:600} .phandle{color:var(--dim);font-size:12px} .phandle a{color:var(--blue);text-decoration:none}
+  .why{color:var(--dim2);font-size:11.5px;font-style:italic;margin-top:4px;max-width:460px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .why::before{content:"💡 ";font-style:normal}
+  .chip{display:inline-block;background:#211f27;border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:3px 10px;font-size:11px}
+  .stageSel{background:#0f0e12;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--txt);font-size:12px;cursor:pointer}
+  .rowbtns{display:flex;gap:6px;justify-content:flex-end} .ibtn{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer} .ibtn:hover{color:var(--txt);border-color:var(--dim2)} .ibtn.send{border-color:var(--gold2);color:var(--gold)} .ibtn.done{border-color:var(--blue);color:var(--blue)}
+  .empty{padding:80px 0;text-align:center;color:var(--dim2)} .empty .big{color:var(--dim);font-size:17px;margin-bottom:8px;font-family:Georgia,serif}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.18s;z-index:40} .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:440px;max-width:92vw;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:.22s;z-index:50;display:flex;flex-direction:column} .drawer.on{transform:none}
+  .dhead{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px} .dhead .x{margin-left:auto;cursor:pointer;color:var(--dim2);font-size:20px}
+  .dbody{padding:20px 22px;overflow:auto;flex:1} .field{margin-bottom:14px} .field label{display:block;color:var(--dim2);font-size:11px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px} .field input,.field select,.field textarea{width:100%} .field textarea{min-height:84px;resize:vertical;line-height:1.5}
+  .dfoot{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
+  .msgbox{background:#0f0e12;border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.55;font-size:13.5px;min-height:200px;width:100%;color:var(--txt);resize:vertical}
+  .hint{color:var(--dim2);font-size:12px;margin-top:8px;line-height:1.5} code{background:#1c1b22;padding:1px 5px;border-radius:4px;font-size:12px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#1a140a;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:60} .toast.on{opacity:1;transform:translateX(-50%)}
+  /* setup / gate overlay */
+  .gate{position:fixed;inset:0;background:var(--bg);z-index:80;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
+  .gate.on{display:flex} .card{max-width:560px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px}
+  .card h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px} .card h1 b{color:var(--gold)} .card p.sub{color:var(--dim);margin:0 0 22px;line-height:1.55}
+  .steps{counter-reset:s;margin:0 0 18px;padding:0;list-style:none} .steps li{counter-increment:s;color:var(--dim);margin-bottom:10px;padding-left:30px;position:relative;line-height:1.5} .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#211f27;color:var(--gold);font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .or{display:flex;align-items:center;gap:10px;color:var(--dim2);font-size:12px;margin:18px 0} .or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+</style>
+</head>
+<body>
+  <!-- SETUP / SIGN-IN GATE -->
+  <div class="gate" id="gate">
+    <div class="card">
+      <h1>Over<b>tone</b> CRM</h1>
+      <p class="sub" id="gateSub">Connect your own database and it's yours — synced across every device, ready for your team.</p>
+      <div id="setupView">
+        <ol class="steps">
+          <li>Create a free Firebase project at <code>console.firebase.google.com</code></li>
+          <li>Add a <b>Web app</b>, then enable <b>Firestore Database</b> and <b>Authentication → Google</b></li>
+          <li>Copy your web config and paste it below</li>
+        </ol>
+        <div class="field"><label>Your Firebase config</label><textarea id="cfg" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;your-app.firebaseapp.com&quot;,&#10;  projectId: &quot;your-app&quot;,&#10;  appId: &quot;...&quot;&#10;};" style="min-height:150px"></textarea></div>
+        <button class="btn" id="connectBtn" style="width:100%">Connect database</button>
+        <div class="hint">Paste the whole <code>firebaseConfig = {…}</code> block or just the JSON. Stored only in this browser. Firestore rules tip in the README — start with <code>allow read, write: if request.auth != null;</code></div>
+        <div class="or">or</div>
+        <button class="btn ghost" id="localBtn" style="width:100%">Try it now in local mode (this device only)</button>
+      </div>
+      <div id="authView" style="display:none">
+        <p class="sub">Database connected ✓ — sign in to load your CRM.</p>
+        <button class="btn" id="googleBtn" style="width:100%">Sign in with Google</button>
+        <div class="hint" id="authErr"></div>
+        <div class="or">or</div>
+        <button class="btn ghost" id="switchBtn2" style="width:100%">Use a different database</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" style="display:none">
+  <div class="top">
+    <div class="logo">Over<b>tone</b></div>
+    <div class="tag" id="modeTag">community CRM</div>
+    <div class="tabs"><a class="active">People</a><a id="tplTab">Message template</a></div>
+    <div class="sp"></div>
+    <span class="who" id="who"></span>
+    <button class="btn ghost" id="importBtn">Import</button>
+    <button class="btn ghost" id="exportBtn">Export CSV</button>
+    <button class="btn" id="addBtn">＋ Add person</button>
+    <button class="btn ghost" id="acctBtn">⚙</button>
+  </div>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <input class="search" id="q" placeholder="Search name, @handle, city…"/>
+      <select id="fStage"></select><select id="fSource"></select><select id="fCity"></select>
+      <select id="sort"><option value="recent">Sort: recently added</option><option value="name">Sort: name A–Z</option><option value="touch">Sort: last contacted</option><option value="stage">Sort: stage</option></select>
+      <button class="ibtn" id="fFollow" title="Reached out 3+ days ago, no reply">Needs follow-up</button>
+      <span class="count" id="count"></span>
+    </div>
+    <table><thead><tr><th>PERSON</th><th>CITY</th><th>SOURCE</th><th>STAGE</th><th>LAST CONTACT</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="empty" id="empty" style="display:none"><div class="big">No one here yet</div><div>Add a person, import handles, or run the find-singles skill.</div></div>
+  </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="drawer" id="editDrawer"><div class="dhead"><b id="editTitle">Add person</b><span class="x" data-close>✕</span></div>
+    <div class="dbody">
+      <div class="field"><label>Name</label><input id="eName" placeholder="First name (or full)"/></div>
+      <div class="field"><label>Instagram handle</label><input id="eHandle" placeholder="@handle"/></div>
+      <div class="field"><label>City</label><input id="eCity" placeholder="New York City" list="cityList"/><datalist id="cityList"></datalist></div>
+      <div class="field"><label>Source</label><select id="eSource"></select></div>
+      <div class="field"><label>Stage</label><select id="eStage"></select></div>
+      <div class="field"><label>Why a fit · reasoning (shows on the card)</label><textarea id="eNote" placeholder="What made them a fit — the signal: bio, mutuals, which singles community, vibe…"></textarea></div>
+    </div>
+    <div class="dfoot"><button class="btn" id="saveBtn">Save</button><button class="ibtn" id="saveResearchBtn">Save &amp; research →</button><button class="ibtn" id="delBtn" style="margin-left:auto">Delete</button></div></div>
+  <div class="drawer" id="msgDrawer"><div class="dhead"><b>Message</b> <span id="msgWho" class="phandle"></span><span class="x" data-close>✕</span></div>
+    <div class="dbody"><div id="msgWhy" class="why" style="white-space:normal;max-width:none;margin-bottom:12px"></div><textarea class="msgbox" id="msgText"></textarea><div class="hint">Personalized from name + source. Edit before sending. "Copy & open IG" copies the note and opens their DM.</div></div>
+    <div class="dfoot"><button class="btn" id="copyOpen">Copy &amp; open IG</button><button class="ibtn" id="copyOnly">Copy</button><button class="ibtn send" id="markSent" style="margin-left:auto">Mark reached out →</button></div></div>
+  <div class="drawer" id="resDrawer"><div class="dhead"><b>Research</b> <span id="resWho" class="phandle"></span><span class="x" data-close>✕</span></div>
+    <div class="dbody">
+      <div class="hint" style="margin-bottom:12px">Run the <b>research-single</b> skill in Claude Code, then paste the deep dive here. Public info only — warmth, not surveillance.</div>
+      <div class="field"><label>Dossier · who they are</label><textarea id="rDossier" placeholder="Public read: interests, vibe, what they care about, the community they're in…" style="min-height:120px"></textarea></div>
+      <div class="field"><label>Approach · how to open (+ a tailored first line)</label><textarea id="rApproach" placeholder="The genuine point of connection to lead with — and a warm, specific opener for the DM." style="min-height:120px"></textarea></div>
+    </div>
+    <div class="dfoot"><button class="btn" id="saveRes">Save research</button><button class="ibtn" id="resCmd">📋 Copy command</button><button class="ibtn send" id="resToMsg" style="margin-left:auto">Use in message →</button></div></div>
+  <div class="drawer" id="tplDrawer"><div class="dhead"><b>Message template</b><span class="x" data-close>✕</span></div>
+    <div class="dbody"><div class="hint" style="margin-bottom:10px">Tokens: <b>{First}</b> · <b>{Source}</b> · <b>{City}</b>. The working version — make it yours.</div><textarea class="msgbox" id="tplText" style="min-height:340px"></textarea></div>
+    <div class="dfoot"><button class="btn" id="saveTpl">Save template</button><button class="ibtn" id="resetTpl" style="margin-left:auto">Reset to default</button></div></div>
+  <div class="drawer" id="impDrawer"><div class="dhead"><b>Import handles</b><span class="x" data-close>✕</span></div>
+    <div class="dbody"><div class="hint" style="margin-bottom:10px">One per line: <code>@handle</code> · <code>@handle, City</code> · <code>Name, @handle, City</code>. Duplicate handles skipped.</div><textarea class="msgbox" id="impText" style="min-height:320px" placeholder="@kevin, New York City&#10;Maya, @maya.r, Brooklyn"></textarea></div>
+    <div class="dfoot"><button class="btn" id="doImport">Import</button><span class="count" id="impCount" style="align-self:center"></span></div></div>
+  <div class="drawer" id="acctDrawer"><div class="dhead"><b>Settings</b><span class="x" data-close>✕</span></div>
+    <div class="dbody" id="acctBody"></div></div>
+
+  <div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const STAGES=[["found","Found","#6c6862"],["reached_out","Reached out","#7aa2f7"],["replied","Replied","#d9b673"],["interested","Interested","#7ec699"],["onboarded","Onboarded","#9d7ce0"],["passed","Passed","#e07a6f"]];
+const SOURCES=["Raya","Instagram","Hinge","Referral","Event","Mutual friend","Other"];
+const SK=k=>STAGES.find(s=>s[0]===k)||STAGES[0];
+const DEFAULT_TPL=`Hey {First},\n\nSaw you on {Source} — and if it's working for you in NYC, ignore this note ✨ But if you're open to something with more actual connection, we're building a new complimentary matchmaking service called Overtone, built for intentional dating.\n\nIt's invite-only, currently in beta in NYC, from the founder of Hinge. I thought you'd be a dynamic fit for what we're building.\n\nIf you're interested, I'd love to share the TestFlight link. You can also learn more about us at Overto.ne/about\n\nHave a beautiful day {First}\n\nwith gratitude,\nJustine\nCommunity | Overtone`;
+const $=id=>document.getElementById(id);
+const norm=h=>{h=(h||'').trim();if(!h)return '';return h.startsWith('@')?h:'@'+h.replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/$/,'')};
+const firstName=n=>(n||'').trim().split(/\s+/)[0]||'there';
+const rel=ts=>{if(!ts)return '—';const d=Date.now()-ts;const h=Math.floor(d/3600000);if(h<1)return 'today';if(h<24)return h+'h ago';return Math.floor(h/24)+'d ago'};
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+const mk=(name,handle,city,source,note)=>({id:Math.random().toString(36).slice(2,10),name,handle:norm(handle),city,source,stage:'found',note:note||'',research:'',approach:'',created:Date.now(),lastContact:0});
+
+/* ---------- data layer: local OR firestore ---------- */
+let STORE=null, onChange=()=>{};
+function LocalStore(){
+  let d;try{d=JSON.parse(localStorage.getItem('overtone_local')||'{}')}catch(e){d={}}
+  if(!d.people){const S=(p,st,days)=>{p.stage=st;p.lastContact=days?Date.now()-days*86400000:0;return p};
+    d.people=[
+      S(mk('Kevin','@kev.nyc','Manhattan','Raya','Architect — pottery + trail runs, thoughtful bio'),'found',0),
+      S(mk('Priya','@priya.reads','Brooklyn','Instagram','Book club + climbs at MetroRock'),'found',0),
+      S(mk('Sofia','@sofia.in.nyc','Manhattan','Mutual friend','Ballet + film; very intentional'),'found',0),
+      Object.assign(S(mk('Maya','@maya.r','Brooklyn','Instagram','Hosts dinner parties; mutual friend Dana'),'reached_out',2),{research:'Brooklyn-based; runs a recurring supper-club night for ~12 friends. Posts about seasonal cooking, natural wine, pottery. Warm, design-minded, community-first tone. Mutual friend Dana can vouch.',approach:'Lead with the supper-club — it IS intentional connection IRL, exactly Overtone\'s thesis. Opener: "Hey Maya — your supper-club table looks like the most intentional room in Brooklyn, and that\'s exactly what we\'re building Overtone around…"'}),
+      S(mk('Marcus','@marcus.runs','Brooklyn','Instagram','NYRR run-club captain'),'reached_out',5),
+      S(mk('Daniel','@dancooks212','Queens','Event','Met at a supper club; private chef'),'replied',1),
+      S(mk('Jordan','@jordtheory','Manhattan','Referral','Founder friend intro; wants something serious'),'interested',4),
+      S(mk('Theo','@theo.bk','Brooklyn','Referral','Jazz pianist; looking for real connection'),'interested',3),
+      S(mk('Elena','@elena.ceramics','Brooklyn','Raya','Ceramicist — already on TestFlight'),'onboarded',6),
+      S(mk('Hana','@hana.wander','Manhattan','Instagram','Lovely but moving to LA next month'),'passed',7)
+    ];d.tpl=DEFAULT_TPL;}
+  const save=()=>localStorage.setItem('overtone_local',JSON.stringify(d));
+  return {kind:'local',get people(){return d.people},get tpl(){return d.tpl||DEFAULT_TPL},
+    start(cb){onChange=cb;cb()},
+    upsert(p){const i=d.people.findIndex(x=>x.id===p.id);if(i>=0)d.people[i]=p;else d.people.unshift(p);save();onChange()},
+    remove(id){d.people=d.people.filter(x=>x.id!==id);save();onChange()},
+    setTpl(t){d.tpl=t;save();onChange()}};
+}
+function FireStore(db){
+  let people=[],tpl=DEFAULT_TPL;
+  return {kind:'fire',get people(){return people},get tpl(){return tpl},
+    start(cb){onChange=cb;
+      onSnapshot(collection(db,'overtone_people'),snap=>{people=snap.docs.map(d=>d.data());onChange()},err=>{$('authErr').textContent='Firestore error: '+err.message+' — check your rules.';});
+      onSnapshot(doc(db,'overtone_settings','app'),s=>{if(s.exists()&&s.data().tpl){tpl=s.data().tpl;onChange()}});
+      cb();},
+    upsert(p){setDoc(doc(db,'overtone_people',p.id),p,{merge:true})},
+    remove(id){deleteDoc(doc(db,'overtone_people',id))},
+    setTpl(t){tpl=t;setDoc(doc(db,'overtone_settings','app'),{tpl:t},{merge:true});onChange()}};
+}
+function parseConfig(txt){let t=(txt||'').trim();const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<0)throw new Error('No config object found');const obj=t.slice(i,j+1);let c;try{c=JSON.parse(obj)}catch(e){c=Function('return ('+obj+')')()}const out={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{if(c[k])out[k]=c[k]});if(!out.apiKey||!out.projectId)throw new Error('Config missing apiKey/projectId');return out;}
+
+/* ---------- UI render (shared) ---------- */
+let followOnly=false;
+const fillSel=(el,arr,all)=>el.innerHTML=(all?`<option value=''>${all}</option>`:'')+arr.map(a=>Array.isArray(a)?`<option value='${a[0]}'>${a[1]}</option>`:`<option>${a}</option>`).join('');
+fillSel($('fStage'),STAGES,'All stages');fillSel($('fSource'),SOURCES,'All sources');fillSel($('eSource'),SOURCES);fillSel($('eStage'),STAGES);
+const cities=()=>[...new Set(STORE.people.map(p=>p.city).filter(Boolean))].sort();
+function renderStats(){const c={};STAGES.forEach(s=>c[s[0]]=0);STORE.people.forEach(p=>c[p.stage]=(c[p.stage]||0)+1);
+  const cards=[["#efece9","Total",STORE.people.length]].concat(STAGES.slice(0,5).map(s=>[s[2],s[1],c[s[0]]||0]));
+  $('stats').innerHTML=cards.map(([col,l,n])=>`<div class="stat"><div class="n">${n}</div><div class="l"><span class="dot" style="background:${col}"></span>${l}</div></div>`).join('')}
+function render(){
+  fillSel($('fCity'),cities(),'All cities');$('cityList').innerHTML=cities().map(c=>`<option>${c}</option>`).join('');renderStats();
+  const q=$('q').value.toLowerCase().trim(),fS=$('fStage').value,fSrc=$('fSource').value,fC=$('fCity').value,sort=$('sort').value;
+  let r=STORE.people.slice();
+  if(q)r=r.filter(p=>(p.name+' '+p.handle+' '+p.city).toLowerCase().includes(q));
+  if(fS)r=r.filter(p=>p.stage===fS);if(fSrc)r=r.filter(p=>p.source===fSrc);if(fC)r=r.filter(p=>p.city===fC);
+  if(followOnly)r=r.filter(p=>p.stage==='reached_out'&&p.lastContact&&(Date.now()-p.lastContact>3*86400000));
+  const ord={};STAGES.forEach((s,i)=>ord[s[0]]=i);
+  r.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='touch'?(b.lastContact-a.lastContact):sort==='stage'?(ord[a.stage]-ord[b.stage]):(b.created-a.created));
+  $('count').textContent=r.length+(r.length===1?' person':' people');$('empty').style.display=r.length?'none':'block';
+  $('rows').innerHTML=r.map(p=>{const ig=p.handle?p.handle.replace('@',''):'';return `<tr>
+    <td><div class="person"><div class="av">${(p.name||'?').slice(0,1).toUpperCase()}</div><div><div class="pname">${p.name||'(no name)'}</div><div class="phandle">${p.handle?`<a href="https://instagram.com/${ig}" target="_blank">${p.handle}</a>`:''}</div>${p.note?`<div class="why" title="${esc(p.note)}">${esc(p.note)}</div>`:''}</div></div></td>
+    <td class="phandle">${p.city||''}</td><td><span class="chip">${p.source||''}</span></td>
+    <td><select class="stageSel" data-stage="${p.id}">${STAGES.map(s=>`<option value="${s[0]}" ${s[0]===p.stage?'selected':''}>${s[1]}</option>`).join('')}</select></td>
+    <td class="phandle">${rel(p.lastContact)}</td>
+    <td><div class="rowbtns"><button class="ibtn${p.research||p.approach?' done':''}" data-research="${p.id}">Research${p.research||p.approach?' ✓':''}</button><button class="ibtn send" data-msg="${p.id}">Message</button><button class="ibtn" data-edit="${p.id}">Edit</button></div></td></tr>`}).join('');
+}
+['q','fStage','fSource','fCity','sort'].forEach(id=>$(id).addEventListener('input',render));
+$('fFollow').addEventListener('click',()=>{followOnly=!followOnly;const b=$('fFollow');b.style.background=followOnly?'var(--gold)':'transparent';b.style.color=followOnly?'#1a140a':'';render()});
+$('exportBtn').addEventListener('click',()=>{const head=['name','handle','city','source','stage','last_contact','note'];const esc=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=STORE.people.map(p=>[p.name,p.handle,p.city,p.source,SK(p.stage)[1],p.lastContact?new Date(p.lastContact).toISOString().slice(0,10):'',p.note].map(esc).join(','));const csv=head.join(',')+'\n'+rows.join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='overtone-crm.csv';a.click();toast('Exported '+STORE.people.length+' rows')});
+$('rows').addEventListener('change',e=>{const id=e.target.getAttribute('data-stage');if(id){const p={...STORE.people.find(x=>x.id===id)};p.stage=e.target.value;if(p.stage==='reached_out'&&!p.lastContact)p.lastContact=Date.now();STORE.upsert(p)}});
+$('rows').addEventListener('click',e=>{const m=e.target.getAttribute('data-msg'),ed=e.target.getAttribute('data-edit'),rs=e.target.getAttribute('data-research');if(m)openMsg(m);if(ed)openEdit(ed);if(rs)openResearch(rs)});
+/* drawers */
+const openD=id=>{$('scrim').classList.add('on');$(id).classList.add('on')};
+const closeAll=()=>{$('scrim').classList.remove('on');document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('on'))};
+$('scrim').addEventListener('click',closeAll);document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeAll));
+let editingId=null;
+function openEdit(id){editingId=id;const p=id?STORE.people.find(x=>x.id===id):null;$('editTitle').textContent=p?'Edit person':'Add person';$('eName').value=p?p.name:'';$('eHandle').value=p?p.handle:'';$('eCity').value=p?p.city:'';$('eSource').value=p?p.source:'Instagram';$('eStage').value=p?p.stage:'found';$('eNote').value=p?p.note:'';$('delBtn').style.display=p?'block':'none';openD('editDrawer')}
+$('addBtn').addEventListener('click',()=>openEdit(null));
+function savePerson(){const v=id=>$(id).value.trim();const data={name:v('eName'),handle:norm(v('eHandle')),city:v('eCity'),source:v('eSource'),stage:$('eStage').value,note:v('eNote')};if(!data.name&&!data.handle){toast('Add a name or handle');return null}if(editingId){const p={...STORE.people.find(x=>x.id===editingId),...data};STORE.upsert(p);return p.id}const p=mk(data.name,data.handle,data.city,data.source,data.note);p.stage=data.stage;STORE.upsert(p);return p.id}
+$('saveBtn').addEventListener('click',()=>{if(savePerson()){closeAll();toast('Saved')}});
+$('saveResearchBtn').addEventListener('click',()=>{const id=savePerson();if(id){closeAll();openResearch(id)}});
+$('delBtn').addEventListener('click',()=>{if(editingId&&confirm('Delete this person?')){STORE.remove(editingId);closeAll();toast('Deleted')}});
+let msgId=null;const buildMsg=p=>STORE.tpl.replace(/\{First\}/g,firstName(p.name)).replace(/\{Source\}/g,p.source||'Instagram').replace(/\{City\}/g,p.city||'NYC');
+function openMsg(id){msgId=id;const p=STORE.people.find(x=>x.id===id);$('msgWho').textContent=p.handle||p.name;$('msgWhy').innerHTML=p.approach?('<b>Approach:</b> '+esc(p.approach)):(p.note?('Why a fit: '+esc(p.note)):'');$('msgText').value=buildMsg(p);openD('msgDrawer')}
+let resId=null;
+function openResearch(id){resId=id;const p=STORE.people.find(x=>x.id===id);$('resWho').textContent=p.handle||p.name;$('rDossier').value=p.research||'';$('rApproach').value=p.approach||'';openD('resDrawer')}
+function saveRes(close){if(!resId)return null;const p={...STORE.people.find(x=>x.id===resId),research:$('rDossier').value.trim(),approach:$('rApproach').value.trim()};STORE.upsert(p);if(close)closeAll();return p.id}
+$('saveRes').addEventListener('click',()=>{if(saveRes(true))toast('Research saved')});
+$('resToMsg').addEventListener('click',()=>{const id=saveRes(false);closeAll();if(id)openMsg(id)});
+$('resCmd').addEventListener('click',()=>{const p=STORE.people.find(x=>x.id===resId);if(!p)return;const cmd='Run the research-single skill on '+(p.name||'this person')+(p.handle?' '+p.handle:'')+(p.city?' ('+p.city+')':'')+' — public-only deep dive + approach, then give it back to me to paste in.';navigator.clipboard.writeText(cmd);toast('Command copied — paste in Claude Code')});
+$('copyOnly').addEventListener('click',()=>{navigator.clipboard.writeText($('msgText').value);toast('Copied')});
+$('copyOpen').addEventListener('click',()=>{const p=STORE.people.find(x=>x.id===msgId);navigator.clipboard.writeText($('msgText').value);const ig=(p.handle||'').replace('@','');if(ig)window.open('https://instagram.com/'+ig,'_blank');toast('Copied — paste in the DM')});
+$('markSent').addEventListener('click',()=>{const p={...STORE.people.find(x=>x.id===msgId)};if(p.stage==='found')p.stage='reached_out';p.lastContact=Date.now();STORE.upsert(p);closeAll();toast('Marked reached out')});
+$('tplTab').addEventListener('click',()=>{$('tplText').value=STORE.tpl;openD('tplDrawer')});
+$('saveTpl').addEventListener('click',()=>{STORE.setTpl($('tplText').value);closeAll();toast('Template saved')});
+$('resetTpl').addEventListener('click',()=>{$('tplText').value=DEFAULT_TPL});
+$('importBtn').addEventListener('click',()=>{$('impText').value='';$('impCount').textContent='';openD('impDrawer')});
+$('doImport').addEventListener('click',()=>{const lines=$('impText').value.split('\n').map(l=>l.trim()).filter(Boolean);const have=new Set(STORE.people.map(p=>(p.handle||'').toLowerCase()));let added=0;lines.forEach(l=>{const parts=l.split(',').map(s=>s.trim());let name='',handle='',city='';const hi=parts.findIndex(s=>s.startsWith('@')||/instagram\.com/.test(s));if(hi>=0){handle=norm(parts[hi]);name=parts.slice(0,hi).join(' ');city=parts.slice(hi+1).join(', ')}else{handle=norm(parts[0]);city=parts.slice(1).join(', ')}if(!handle||have.has(handle.toLowerCase()))return;have.add(handle.toLowerCase());STORE.upsert(mk(name||handle.replace('@',''),handle,city,'Instagram',''));added++});$('impCount').textContent=added+' added';if(added)setTimeout(closeAll,700)});
+/* settings drawer */
+$('acctBtn').addEventListener('click',()=>{const m=localStorage.getItem('overtone_mode');$('acctBody').innerHTML=`<div class="hint" style="margin-bottom:14px">Mode: <b>${m==='fire'?'Connected database (synced)':'Local (this device only)'}</b>${window._email?'<br>Signed in: <b>'+window._email+'</b>':''}</div>`+(m==='fire'?'<button class="btn ghost" id="soBtn" style="width:100%;margin-bottom:10px">Sign out</button>':'')+`<button class="btn ghost" id="switchBtn" style="width:100%">Switch / connect a different database</button><div class="hint" style="margin-top:14px">To hand this off: the new owner opens the app, picks "Connect database", pastes <i>their</i> Firebase config, signs in — their data, fully separate.</div>`;openD('acctDrawer');const sb=$('switchBtn');if(sb)sb.onclick=()=>{localStorage.removeItem('overtone_mode');localStorage.removeItem('overtone_fb');location.reload()};const so=$('soBtn');if(so&&window._auth)so.onclick=()=>signOut(window._auth).then(()=>location.reload())});
+
+/* ---------- boot ---------- */
+function startApp(store,label){STORE=store;$('gate').classList.remove('on');$('app').style.display='block';$('modeTag').textContent=label;$('who').textContent=window._email||'';store.start(render)}
+function showSetup(){$('gate').classList.add('on');$('setupView').style.display='block';$('authView').style.display='none'}
+function showAuth(){$('gate').classList.add('on');$('setupView').style.display='none';$('authView').style.display='block'}
+$('localBtn').addEventListener('click',()=>{localStorage.setItem('overtone_mode','local');startApp(LocalStore(),'local mode · this device')});
+$('switchBtn2').addEventListener('click',()=>{localStorage.removeItem('overtone_mode');localStorage.removeItem('overtone_fb');location.reload()});
+function connectFire(cfg){
+  const fapp=initializeApp(cfg,'overtone-'+Date.now());const auth=getAuth(fapp);const db=getFirestore(fapp);window._auth=auth;
+  onAuthStateChanged(auth,u=>{if(u){window._email=u.email;localStorage.setItem('overtone_mode','fire');localStorage.setItem('overtone_fb',JSON.stringify(cfg));startApp(FireStore(db),'connected · synced')}else{showAuth();$('googleBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('authErr').textContent=e.message)}});
+}
+$('connectBtn').addEventListener('click',()=>{try{const cfg=parseConfig($('cfg').value);connectFire(cfg)}catch(e){toast(e.message)}});
+// auto-resume
+(function(){const mode=localStorage.getItem('overtone_mode');
+  if(mode==='local'){startApp(LocalStore(),'local mode · this device');return}
+  if(mode==='fire'){try{const cfg=JSON.parse(localStorage.getItem('overtone_fb'));connectFire(cfg);return}catch(e){}}
+  showSetup();
+})();
+</script>
+</body>
+</html>
